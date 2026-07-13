@@ -1,0 +1,194 @@
+import type{ShippingMethod}from "./types";
+
+export const allMethod:ShippingMethod[]=[
+    {
+         id:1,
+        name:"レターパックライト",
+        basePrice:430,
+        // A4サイズ
+        maxLength:34,
+        maxWidth:24.8,
+        maxThickness:3,
+        maxTotalSize:null,
+        maxWeight:4000,
+        hasTracking:true,
+        speed:"準速",
+        acceptLetter:true,
+        collect:false,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        //旧料額への不足分切手貼付をどう表現・案内するか(レタパプラス・スマートレター・ミニレターも同様)
+        stampOk:false,
+        //officialUrl:"https://www.post.japanpost.jp/service/send/domestic/mail/letterpack/"
+    },
+    {
+        id:2,
+        name:"レターパックプラス",
+        basePrice:600,
+        // A4サイズ
+        maxLength:34,
+        maxWidth:24.8,
+        // 厚さ制限なし。蓋が点線まで閉まればいい。⇒詳細カードへ記載。
+        maxThickness:null,
+        maxTotalSize:null,
+        maxWeight:4000,
+        hasTracking:true,
+        speed:"最速",
+        acceptLetter:true,
+        collect:false,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:true,
+        dateDestination:false,
+        stampOk:false,
+        //officialUrl:"https://www.post.japanpost.jp/service/send/domestic/mail/letterpack/"
+    },
+    {
+        id:3,
+        name:"スマートレター",
+        basePrice:210,
+        // A5サイズ
+        maxLength:25,
+        maxWidth:17,
+        maxThickness:2,
+        maxTotalSize:null,
+        maxWeight:1000,
+        hasTracking:false,
+        // 普通郵便と同じ
+        speed:"遅い",
+        acceptLetter:true,
+        collect:false,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        stampOk:false,
+        //officialUrl:"https://www.post.japanpost.jp/service/send/domestic/mail/smartletter/"
+    },
+    {
+        // 封書兼用の便箋。折りたたんで封筒にして送る。
+        id:4,
+        name:"ミニレター（郵便書簡）",
+        basePrice:85,
+        // 折り畳み時の大きさ
+        maxLength:16.5,
+        maxWidth:9.2,
+        maxThickness:1,
+        maxTotalSize:null,
+        maxWeight:25,
+        hasTracking:false,
+        // 普通郵便と同じ
+        speed:"遅い",
+        acceptLetter:true,
+        collect:false,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        stampOk:false,
+        //officialUrl:"https://www.post.japanpost.jp/service/send/domestic/mail/letter/#shokan"
+    },
+    {
+        id:5,
+        name:"定形郵便",
+        basePrice:110,
+        maxLength:23.5,
+        maxWidth:12,
+        maxThickness:1,
+        maxTotalSize:null,
+        maxWeight:50,
+        hasTracking:false,
+        speed:"遅い",
+        acceptLetter:true,
+        collect:false,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        stampOk:true,
+        //officialUrl:"https://www.post.japanpost.jp/service/send/domestic/mail/letter/#main"
+    },
+    {
+        id:6,
+        name:"定形外規格内",
+        weightPriceTable:[
+            {maxWeight:50,price:140},
+            {maxWeight:100,price:180},
+            {maxWeight:150,price:270},
+            {maxWeight:250,price:320},
+            {maxWeight:500,price:510},
+            {maxWeight:1000,price:750},
+        ],
+        // 長辺
+        maxLength:34,
+        // 短辺
+        maxWidth:25,
+        maxThickness:3,
+        maxTotalSize:null,
+        maxWeight:1000,
+        hasTracking:false,
+        speed:"遅い",
+        acceptLetter:true,
+        collect:false,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        stampOk:true,   
+        // officialUrl:"https://www.post.japanpost.jp/service/send/domestic/mail/letter/#main"
+    },
+    {
+        //厚さによっって料金が変わる。最長の制限34cmと最大サイズ（三辺の合計が60cm）という制限がある
+        id:7,
+        name:"ゆうパケット",
+        thicknessPriceTable:[
+            {maxThickness:1,price:250},
+            {maxThickness:2,price:310},
+            {maxThickness:3,price:360},
+        ],
+        maxLength:34,
+        // 仮決め⇒priceTeble実装後
+        maxWidth:25,
+        maxThickness:3,
+        maxTotalSize:60,
+        maxWeight:1000,
+        hasTracking:true,
+        speed:"普通",
+        acceptLetter:false,
+        collect:true,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        stampOk:true,
+        // officialUrl:"https://www.post.japanpost.jp/service/send/domestic/delivery/yu-packet/"
+    },
+    {
+        id:8,
+        name:"ゆうメール",
+        weightPriceTable:[
+            {maxWeight:150,price:190},
+            {maxWeight:250,price:230},
+            {maxWeight:500,price:320},
+            {maxWeight:1000,price:380},
+        ],
+        maxLength:34,
+        maxWidth:25,
+        maxThickness:3,
+        maxTotalSize:null,
+        maxWeight:1000,
+        hasTracking:false,
+        speed:"遅い",
+        // 冊子とした印刷物・電磁的記録媒体が送れる
+        acceptLetter:false,
+        collect:true,
+        compensation:false,
+        fragileOk:false,
+        handDelivery:false,
+        dateDestination:false,
+        stampOk:true,
+        // officialUrl:"https://www.post.japanpost.jp/service/send/domestic/delivery/yu-mail/"
+    }
+];
