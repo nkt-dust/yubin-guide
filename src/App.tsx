@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type{UserInput,ShippingMethod}from "./types";
+import type{UserInput}from "./types"; //,ShippingMethod
 import{allMethod}from "./data";
 import{filterMethods,getPrice}from "./logic";
 
