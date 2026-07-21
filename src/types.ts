@@ -5,7 +5,6 @@ export interface weightPriceRow{
 export interface thicknessPriceRow{
     maxThickness:number;
     price:number;
-
 }
 export interface ShippingMethod{
     id:number;
@@ -33,6 +32,7 @@ export interface ShippingMethod{
     dateDestination:boolean;
     // 切手で料金を払えるか（貼付できるか）
     stampOk:boolean;
+    //officialUrl:string;
 }
 export interface UserInput{
         length:number;
